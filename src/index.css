@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  :root {
+    scroll-behavior: smooth;
+    --whites-color: white;
+    --main-color: #1572d3;
+    --second-color: #7c4d1f;
+    --background1-color: white;
+    --background2-color: #fafcfe;
+    --text1-color: #101828;
+    --text2-color: #99a1af;
+    --card-color: #ddd;
+    --button-color: #101828;
+    --shadow-color: #550a0a1a;
+    --color-box: #ddd;
+  }
+  .dark {
+    --whites-color: rgba(0, 0, 0, 0.226);
+    --main-color: #1572d3;
+    --second-color: #7c4d1f;
+    --background1-color: #0f0f0f;
+    --background2-color: #121212;
+    --text1-color: white;
+    --text2-color: #99a1af; /* #86888b */
+    --card-color: #1c1c1c;
+    --button-color: #101828;
+    --shadow-color: #99a1af;
+    --color-box: #1e2939;
+  }
+
+  /* Hide browser default password reveal button globally */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
+  input::-webkit-reveal,
+  input::-webkit-clear-button {
+    display: none;
+  }
+}
+@theme {
+  --color-whites: var(--whites-color);
+  --color-main: var(--main-color);
+  --color-second: var(--second-color);
+  --color-background1: var(--background1-color);
+  --color-background2: var(--background2-color);
+  --color-text1: var(--text1-color);
+  --color-text2: var(--text2-color);
+  --color-foreground1: var(--text1-color);
+  --color-foreground2: var(--text2-color);
+  --color-border1: var(--shadow-color);
+  --color-shadow: var(--shadow-color);
+  --color-button: var(--button-color);
+  --color-button-border: #eeeeee85;
+  --color-box: var(--color-box);
+  --animate-infinite-scroll: infinite-scroll 40s linear infinite;
+
+  @keyframes infinite-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+@media (max-width: 768px) {
+  section {
+    scroll-margin-top: 300px;
+  }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .download-app {
+    transform: translateY(15%);
+  }
+}
+
+/* Ensure number input arrows are always visible */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1 !important;
+  margin-left: 4px;
+}
+
+input[type="number"] {
+  -moz-appearance: number-input;
+  appearance: auto;
+}
+input:not([type="checkbox"]):not([type="radio"]),
+select {
+  background-color: #ececec;
+  color: black;
+  appearance: none;
+}
+
+.booking-form svg:not(.booking-extras svg),
+.signup-page svg:not(.booking-extras svg),
+.signin-page svg:not(.booking-extras svg) {
+  width: 25px;
+  height: 25px;
+}
+.features svg {
+  width: 25px;
+  height: 25px;
+}
+.download-app span {
+  text-align: center;
+  display: block;
+  color: var(--text2-color);
+}
+footer h4 {
+  white-space: nowrap;
+}
+@media (max-width: 768px) {
+  footer h4 {
+    font-size: 16px;
+  }
+  footer li {
+    font-size: 13px;
+  }
+}
+
+@layer components {
+  .offer-grid-img {
+    @apply w-[50%] h-[50%] mx-auto object-contain;
+  }
+
+  .offer-grid-img-zoom {
+    @apply w-full h-full object-contain transition-transform duration-700;
+  }
+
+  .offer-grid-img-zoom-105 {
+    @apply w-full h-full object-contain transition-transform duration-700 group-hover:scale-105;
+  }
+
+  .offer-grid-img-zoom-110 {
+    @apply w-full h-full object-contain transition-transform duration-700 group-hover:scale-110;
+  }
+
+  .mask-fade {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 15%,
+      black 85%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 15%,
+      black 85%,
+      transparent
+    );
+  }
+}
+footer li {
+  white-space: nowrap;
+}
+  

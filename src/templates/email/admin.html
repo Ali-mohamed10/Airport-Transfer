@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        font-family: sans-serif;
+        background-color: #f3f4f6;
+        padding: 20px;
+      }
+      .alert-box {
+        max-width: 500px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 8px;
+        border-left: 5px solid #101828;
+        padding: 25px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        margin-top: 0;
+        color: #101828;
+        font-size: 20px;
+      }
+      .data-grid {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+      }
+      .data-grid th {
+        text-align: left;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: #6b7280;
+        padding: 8px 0;
+        border-bottom: 1px solid #f3f4f6;
+      }
+      .data-grid td {
+        padding: 10px 0;
+        font-size: 14px;
+        font-weight: bold;
+        color: #111827;
+        border-bottom: 1px solid #f3f4f6;
+      }
+      .price-tag {
+        color: #1572d3;
+        font-size: 18px;
+        font-weight: 800;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="alert-box">
+      <h2>🛎️ New Booking Alert</h2>
+      <p>A new transfer has been booked and paid.</p>
+
+      <table class="data-grid">
+        <tr>
+          <th>Booking ID</th>
+          <td>#{{booking_id}}</td>
+        </tr>
+        <tr>
+          <th>Customer</th>
+          <td>{{customer_name}}</td>
+        </tr>
+        <tr>
+          <th>Email</th>
+          <td>{{customer_email}}</td>
+        </tr>
+        <tr>
+          <th>Phone</th>
+          <td>{{phone}}</td>
+        </tr>
+        <tr>
+          <th>Pickup</th>
+          <td>{{pickup_datetime}}</td>
+        </tr>
+        <tr>
+          <th>Return</th>
+          <td>{{return_datetime}}</td>
+        </tr>
+        <tr>
+          <th>Route</th>
+          <td>{{from_location}} &rarr; {{to_location}}</td>
+        </tr>
+        <tr>
+          <th>Vehicle</th>
+          <td>{{vehicle_name}}</td>
+        </tr>
+        <tr>
+          <th>Pax/Bags</th>
+          <td>
+            {{people}} Pax / {{vehicle_luggage_capacity}}<br />
+            <small style="color: #6b7280; font-weight: normal"
+              >{{luggage_detail}}</small
+            >
+          </td>
+        </tr>
+        <tr>
+          <th>Wait Info</th>
+          <td>{{wait_time_info}}</td>
+        </tr>
+        <tr>
+          <th>Extras</th>
+          <td>{{selected_extras}}</td>
+        </tr>
+        <tr>
+          <th>Revenue</th>
+          <td class="price-tag">${{price_usd}}</td>
+        </tr>
+      </table>
+
+      <p style="margin-top: 20px; font-size: 12px; color: #9ca3af">
+        Action: Check Firestore for full trip coordinates and tracking.
+      </p>
+    </div>
+  </body>
+</html>
