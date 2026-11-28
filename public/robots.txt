@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+# Block private/transactional pages
+Disallow: /admin/
+Disallow: /checkout
+Disallow: /offer-checkout
+Disallow: /payment-success
+Disallow: /payment-failed
+Disallow: /verify-email
+Disallow: /forgot-password
+Disallow: /profile
+Disallow: /search-results
+
+Sitemap: https://egyptairporttransfers.com/sitemap.xml

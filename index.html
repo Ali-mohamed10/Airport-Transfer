@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a56db" />
+
+    <!-- Primary SEO Meta (fallback — overridden by React Helmet on client) -->
+    <meta name="google-site-verification" content="eXSI4KzYffOw5oMs-otiqZ-ap4sA-02upUFd10Z48oQ" />
+    <title>Egypt Airport Transfers | Professional Airport Pickup &amp; Drop-off Service</title>
+    <meta name="description" content="Book reliable airport transfer in Egypt. Serving Cairo, Hurghada, Sharm El-Sheikh &amp; all 27 governorates. 24/7 professional drivers, luxury fleet, fixed prices." />
+    <meta name="keywords" content="egypt airport transfer, cairo airport taxi, hurghada airport transfer, sharm el sheikh transfer, egypt private car, airport pickup egypt" />
+    <meta name="author" content="Egypt Airport Transfers" />
+
+    <!-- Open Graph (Facebook, WhatsApp, Telegram) — must be in static HTML -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Egypt Airport Transfers" />
+    <meta property="og:title" content="Egypt Airport Transfers | Professional Pickup &amp; Drop-off" />
+    <meta property="og:description" content="Book reliable airport transfer in Egypt. Serving Cairo, Hurghada, Sharm El-Sheikh &amp; all 27 governorates. 24/7 professional drivers, luxury fleet." />
+    <meta property="og:url" content="https://egyptairporttransfers.com/" />
+    <meta property="og:image" content="https://egyptairporttransfers.com/logo.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Egypt Airport Transfers | Professional Pickup &amp; Drop-off" />
+    <meta name="twitter:description" content="Book reliable airport transfer in Egypt. 24/7 professional drivers, luxury fleet, fixed prices." />
+    <meta name="twitter:image" content="https://egyptairporttransfers.com/logo.png" />
+
+    <!-- Preconnect to Firebase & Google APIs (eliminates DNS+TLS latency) -->
+    <link rel="preconnect" href="https://firestore.googleapis.com" />
+    <link rel="preconnect" href="https://identitytoolkit.googleapis.com" />
+    <link rel="preconnect" href="https://www.googleapis.com" />
+
+    <!-- Fonts — display=swap prevents text being invisible -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+
+    <!-- Preload critical font weights -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" />
+
+    <!-- Inline critical CSS — prevents white flash if dark theme, but keeping it transparent avoids mismatch -->
+    <style>
+      body { margin: 0; }
+      #root { min-height: 100vh; }
+    </style>
+
+  </head>
+  <body>
+    <noscript>
+      <p>Egypt Airport Transfers — Professional airport pickup and drop-off service across Egypt. Please enable JavaScript to book your transfer.</p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Google Analytics — deferred to not block interactive -->
+    <script type="text/javascript">
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          var gtagScript = document.createElement('script');
+          gtagScript.async = true;
+          gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-MF7ZHV77JS';
+          document.body.appendChild(gtagScript);
+          
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-MF7ZHV77JS');
+        }, 3000); // Defer by 3 seconds after load
+      });
+    </script>
+  </body>
+</html>

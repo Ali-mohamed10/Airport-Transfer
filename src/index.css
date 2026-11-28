@@ -1,0 +1,385 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  body {
+    font-family: "Montserrat", sans-serif !important;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Montserrat", sans-serif !important;
+    font-weight: 600 !important;
+  }
+
+  html,
+  body {
+    scroll-padding-top: 100px;
+    /* Offset for sticky header (h-16 = 64px) */
+  }
+
+
+  :root {
+    --whites-color: white;
+    --main-color: #1572d3;
+    --second-color: #7c4d1f;
+    --background1-color: white;
+    --background2-color: #fafcfe;
+    --text1-color: #101828;
+    --text2-color: #99a1af;
+    --card-color: #ddd;
+    --button-color: #101828;
+    --shadow-color: #550a0a1a;
+    --color-box: #ddd;
+  }
+
+  .dark {
+    --whites-color: rgba(0, 0, 0, 0.226);
+    --main-color: #1572d3;
+    --second-color: #7c4d1f;
+    --background1-color: #0f0f0f;
+    --background2-color: #121212;
+    --text1-color: white;
+    --text2-color: #99a1af;
+    /* #86888b */
+    --card-color: #1c1c1c;
+    --button-color: #101828;
+    --shadow-color: #99a1af;
+    --color-box: #1e2939;
+  }
+
+  /* Hide browser default password reveal button globally */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
+
+  input::-webkit-reveal,
+  input::-webkit-clear-button {
+    display: none;
+  }
+
+  /* Content Protection */
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+@theme {
+  --font-sans: "Montserrat", sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+
+  --color-whites: var(--whites-color);
+  --color-main: var(--main-color);
+  --color-second: var(--second-color);
+  --color-background1: var(--background1-color);
+  --color-background2: var(--background2-color);
+  --color-text1: var(--text1-color);
+  --color-text2: var(--text2-color);
+  --color-foreground1: var(--text1-color);
+  --color-foreground2: var(--text2-color);
+  --color-border1: var(--shadow-color);
+  --color-shadow: var(--shadow-color);
+  --color-button: var(--button-color);
+  --color-button-border: #eeeeee85;
+  --color-box: var(--color-box);
+  --animate-infinite-scroll: infinite-scroll 40s linear infinite;
+
+  @keyframes infinite-scroll {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .download-app {
+    transform: translateY(15%);
+  }
+}
+
+/* Ensure number input arrows are always visible */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1 !important;
+  margin-left: 4px;
+}
+
+input[type="number"] {
+  -moz-appearance: number-input;
+  appearance: auto;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select {
+  background-color: #ececec;
+  color: black;
+  appearance: none;
+}
+
+.booking-form svg:not(.booking-extras svg),
+.signup-page svg:not(.booking-extras svg),
+.signin-page svg:not(.booking-extras svg) {
+  width: 25px;
+  height: 25px;
+}
+
+.features svg {
+  width: 25px;
+  height: 25px;
+}
+
+.download-app span {
+  text-align: center;
+  display: block;
+  color: var(--text2-color);
+}
+
+footer h4 {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  footer h4 {
+    font-size: 16px;
+  }
+
+  footer li {
+    font-size: 13px;
+  }
+}
+
+@layer components {
+  /* Animation Utilities */
+  .animate-in {
+    animation-duration: 500ms;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .fade-in {
+    animation-name: fade-in;
+  }
+
+  .slide-in-from-bottom-5 {
+    animation-name: slide-in-from-bottom-5;
+  }
+
+  .slide-in-from-top-2 {
+    animation-name: slide-in-from-top-2;
+  }
+
+  .slide-in-from-left-5 {
+    animation-name: slide-in-from-left-5;
+  }
+
+  .slide-in-from-right-5 {
+    animation-name: slide-in-from-right-5;
+  }
+
+  .zoom-in-95 {
+    animation-name: zoom-in-95;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-in-from-bottom-5 {
+    from {
+      transform: translateY(1.25rem);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-in-from-top-2 {
+    from {
+      transform: translateY(-0.5rem);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-in-from-left-5 {
+    from {
+      transform: translateX(-1.25rem);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-in-from-right-5 {
+    from {
+      transform: translateX(1.25rem);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes zoom-in-95 {
+    from {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .offer-grid-img {
+    @apply w-full h-full object-cover max-w-[500px] mx-auto max-h-[400px];
+  }
+
+  .offer-grid-img-zoom {
+    @apply w-full h-full object-cover transition-transform duration-700;
+  }
+
+  .offer-grid-img-zoom-105 {
+    @apply w-full h-full object-cover transition-transform duration-700 group-hover:scale-105;
+  }
+
+  .offer-grid-img-zoom-110 {
+    @apply w-full h-full object-cover transition-transform duration-700 group-hover:scale-110;
+  }
+
+  .mask-fade {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 15%,
+      black 85%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 15%,
+      black 85%,
+      transparent
+    );
+  }
+}
+
+footer li {
+  white-space: nowrap;
+}
+
+/* React Datepicker Dark Mode Fix */
+.offer-datepicker-wrapper .react-datepicker {
+  background-color: white !important;
+  border: 1px solid #d1e2f0 !important;
+  color: #1e3a8a !important;
+}
+
+.offer-datepicker-wrapper .react-datepicker__header {
+  background-color: white !important;
+  border-bottom: 1px solid #d1e2f0 !important;
+}
+
+.offer-datepicker-wrapper .react-datepicker__day-name,
+.offer-datepicker-wrapper .react-datepicker__day,
+.offer-datepicker-wrapper .react-datepicker__time-name {
+  color: #1e3a8a !important;
+}
+
+.offer-datepicker-wrapper .react-datepicker__day:hover {
+  background-color: #f0f7ff !important;
+}
+
+.offer-datepicker-wrapper .react-datepicker__day--selected {
+  background-color: #1572d3 !important;
+  color: white !important;
+}
+
+.offer-datepicker-wrapper .react-datepicker__day--disabled {
+  color: #ccc !important;
+}
+
+.offer-datepicker-wrapper .react-datepicker__day--outside-month {
+  color: #e2e8f0 !important;
+}
+
+@media print {
+  /* Hide headers and footers globally */
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Make sure the main content can expand */
+  main,
+  body,
+  html {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  /* Ensure colors print correctly */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
